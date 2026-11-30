@@ -1,0 +1,20 @@
+{
+  "name": "gia-pha-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website + Mobile App quản lý Gia phả Việt Nam (Offline-first + Cloud Sync)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspace=@gia-pha/shared",
+    "dev:web": "npm run dev --workspace=@gia-pha/web",
+    "build:web": "npm run build --workspace=@gia-pha/web",
+    "start:mobile": "npm run start --workspace=@gia-pha/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

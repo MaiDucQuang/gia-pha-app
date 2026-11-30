@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Gia Phả Việt Nam",
+    "slug": "gia-pha-viet-nam",
+    "version": "1.0.0",
+    "scheme": "giapha",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "color": "#9E2A2B"
+        }
+      ]
+    ]
+  }
+}
