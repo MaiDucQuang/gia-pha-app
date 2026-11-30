@@ -8,7 +8,11 @@ import { useGenealogy } from '@/lib/store';
 interface MemberDrawerProps {
   mode:
     | { kind: 'view'; memberId: string }
-    | { kind: 'create'; relationType: 'child_of' | 'spouse_of' | 'root'; targetMember?: Member }
+    | {
+        kind: 'create';
+        relationType: 'child_of' | 'spouse_of' | 'parent_of' | 'root';
+        targetMember?: Member;
+      }
     | null;
   onClose: () => void;
 }
@@ -70,7 +74,9 @@ export function MemberDrawer({ mode, onClose }: MemberDrawerProps) {
       const defaultGen =
         mode.relationType === 'child_of' && target
           ? target.generation + 1
-          : target?.generation ?? 1;
+          : mode.relationType === 'parent_of' && target
+            ? Math.max(1, target.generation - 1)
+            : target?.generation ?? 1;
       const defaultGender: Gender =
         mode.relationType === 'spouse_of' && target
           ? target.gender === 'male'
@@ -95,9 +101,11 @@ export function MemberDrawer({ mode, onClose }: MemberDrawerProps) {
       ? 'Thông tin thành viên'
       : mode.relationType === 'child_of'
         ? `Thêm Con của ${mode.targetMember?.full_name ?? ''}`
-        : mode.relationType === 'spouse_of'
-          ? `Thêm Vợ/Chồng của ${mode.targetMember?.full_name ?? ''}`
-          : 'Thêm Thủy tổ';
+        : mode.relationType === 'parent_of'
+          ? `Thêm Cha/Mẹ của ${mode.targetMember?.full_name ?? ''}`
+          : mode.relationType === 'spouse_of'
+            ? `Thêm Vợ/Chồng của ${mode.targetMember?.full_name ?? ''}`
+            : 'Thêm Thủy tổ';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

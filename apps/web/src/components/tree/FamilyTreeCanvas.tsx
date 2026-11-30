@@ -32,7 +32,10 @@ const nodeTypes = {
 } as unknown as NodeTypes;
 
 interface FamilyTreeCanvasProps {
-  onQuickAdd: (type: 'child_of' | 'spouse_of' | 'root', targetMember?: Member) => void;
+  onQuickAdd: (
+    type: 'child_of' | 'spouse_of' | 'parent_of' | 'root',
+    targetMember?: Member
+  ) => void;
 }
 
 function InnerTreeCanvas({ onQuickAdd }: FamilyTreeCanvasProps) {
@@ -82,7 +85,7 @@ function InnerTreeCanvas({ onQuickAdd }: FamilyTreeCanvasProps) {
             ln.spouses.some((s) => s.member.id === highlightedId),
           onSelectMember: (id: string) => setSelectedMemberId(id),
           onToggleCollapse: (id: string) => toggleCollapse(id),
-          onQuickAdd: (type: 'child_of' | 'spouse_of', target: Member) =>
+          onQuickAdd: (type: 'child_of' | 'spouse_of' | 'parent_of', target: Member) =>
             onQuickAdd(type, target),
         },
         draggable: false,

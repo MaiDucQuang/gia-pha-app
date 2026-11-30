@@ -204,6 +204,20 @@ export function GenealogyProvider({ children }: { children: React.ReactNode }) {
         };
         await db.parentChild.put(pc);
       } else if (relation?.type === 'parent_of') {
+        const target = members.find((m) => m.id === relation.targetMemberId);
+        // Nếu người con đang ở Đời 1, tự động đẩy toàn bộ thế hệ hiện tại xuống +1 để Cha/Mẹ thành Đời 1
+        if (target && target.generation <= 1) {
+          for (const m of members) {
+            await db.members.put({
+              ...m,
+              generation: m.generation + 1,
+              updated_at: now,
+              sync_status: 'pending',
+            });
+          }
+          newMember.generation = 1;
+          await db.members.put(newMember);
+        }
         const pc: ParentChild = {
           id: makeId(),
           family_id: family.id,

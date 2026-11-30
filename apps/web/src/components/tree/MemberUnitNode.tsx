@@ -20,7 +20,7 @@ export interface MemberUnitNodeData extends Record<string, unknown> {
   isHighlighted: boolean;
   onSelectMember: (memberId: string) => void;
   onToggleCollapse: (memberId: string) => void;
-  onQuickAdd: (type: 'child_of' | 'spouse_of', targetMember: Member) => void;
+  onQuickAdd: (type: 'child_of' | 'spouse_of' | 'parent_of', targetMember: Member) => void;
 }
 
 function getYearLabel(m: Member): string {
@@ -43,7 +43,7 @@ function MemberCard({
   isSelected: boolean;
   isHighlighted: boolean;
   onSelect: () => void;
-  onQuickAdd?: (type: 'child_of' | 'spouse_of') => void;
+  onQuickAdd?: (type: 'child_of' | 'spouse_of' | 'parent_of') => void;
 }) {
   const genderBorder =
     member.gender === 'male'
@@ -107,32 +107,48 @@ function MemberCard({
 
       {/* Quick Actions on Hover */}
       {isPrimary && onQuickAdd && (
-        <div className="absolute -bottom-3 right-2 hidden items-center gap-1 group-hover:flex z-10">
-          <button
-            type="button"
-            title="Thêm Vợ/Chồng"
-            onClick={(e) => {
-              e.stopPropagation();
-              onQuickAdd('spouse_of');
-            }}
-            className="flex h-6 items-center gap-0.5 rounded-full border border-stone-200 bg-white px-2 text-[10px] font-medium text-stone-700 shadow hover:bg-amber-50 hover:text-amber-700"
-          >
-            <UserPlus className="h-3 w-3" />
-            Phối ngẫu
-          </button>
-          <button
-            type="button"
-            title="Thêm Con"
-            onClick={(e) => {
-              e.stopPropagation();
-              onQuickAdd('child_of');
-            }}
-            className="flex h-6 items-center gap-0.5 rounded-full bg-vermilion-600 px-2 text-[10px] font-medium text-white shadow hover:bg-vermilion-700"
-          >
-            <Plus className="h-3 w-3" />
-            Con
-          </button>
-        </div>
+        <>
+          <div className="absolute -top-3 right-2 hidden items-center gap-1 group-hover:flex z-10">
+            <button
+              type="button"
+              title="Thêm Cha/Mẹ (đời trước)"
+              onClick={(e) => {
+                e.stopPropagation();
+                onQuickAdd('parent_of');
+              }}
+              className="flex h-6 items-center gap-0.5 rounded-full border border-stone-200 bg-white px-2 text-[10px] font-medium text-stone-700 shadow hover:bg-stone-100"
+            >
+              <Plus className="h-3 w-3" />
+              Cha/Mẹ
+            </button>
+          </div>
+          <div className="absolute -bottom-3 right-2 hidden items-center gap-1 group-hover:flex z-10">
+            <button
+              type="button"
+              title="Thêm Vợ/Chồng"
+              onClick={(e) => {
+                e.stopPropagation();
+                onQuickAdd('spouse_of');
+              }}
+              className="flex h-6 items-center gap-0.5 rounded-full border border-stone-200 bg-white px-2 text-[10px] font-medium text-stone-700 shadow hover:bg-amber-50 hover:text-amber-700"
+            >
+              <UserPlus className="h-3 w-3" />
+              Phối ngẫu
+            </button>
+            <button
+              type="button"
+              title="Thêm Con"
+              onClick={(e) => {
+                e.stopPropagation();
+                onQuickAdd('child_of');
+              }}
+              className="flex h-6 items-center gap-0.5 rounded-full bg-vermilion-600 px-2 text-[10px] font-medium text-white shadow hover:bg-vermilion-700"
+            >
+              <Plus className="h-3 w-3" />
+              Con
+            </button>
+          </div>
+        </>
       )}
     </div>
   );

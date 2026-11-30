@@ -9,7 +9,7 @@ import { MemberDrawer } from '@/components/member/MemberDrawer';
 export default function HomePage() {
   const { isLoading, selectedMemberId, setSelectedMemberId } = useGenealogy();
   const [createMode, setCreateMode] = useState<{
-    relationType: 'child_of' | 'spouse_of' | 'root';
+    relationType: 'child_of' | 'spouse_of' | 'parent_of' | 'root';
     targetMember?: Member;
   } | null>(null);
 
